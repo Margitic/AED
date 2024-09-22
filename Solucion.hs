@@ -35,22 +35,3 @@ modernizarFlota [] = []
 modernizarFlota ((a,b,c):vs) = ((a,b, c * 0.9)) : modernizarFlota vs
 
 
--- EJERCICIO 4
-ciudadMasConectada :: AgenciaDeViajes -> Ciudad
-ciudadMasConectada [] = []
-
-
--- EJERCICIO 5
-sePuedeLlegar :: AgenciaDeViajes -> Ciudad -> Ciudad -> Bool
-sePuedeLlegar vuelos origen destino = True -- Borrar y escribir el código correcto
-
-
--- EJERCICIO 6
-duracionDelCaminoMasRapido :: AgenciaDeViajes -> Ciudad -> Ciudad -> Duracion
-duracionDelCaminoMasRapido _ _ _ = 10.0 -- Borrar y escribir el código correcto
-
-
-
--- EJERCICIO 7
-puedoVolverAOrigen :: AgenciaDeViajes -> Ciudad ->  Bool
-puedoVolverAOrigen vuelos origen = True -- Borrar y escribir el código correcto
