@@ -47,7 +47,8 @@ duracionDelCaminoMasRapido :: AgenciaDeViajes -> Ciudad -> Ciudad -> Duracion
 
 duracionDelCaminoMasRapido vuelos origen destino
 
-  | escalaMasRapida (listaDeEscalas (listaOrigenes vuelos origen) (listaDestinos vuelos destino)) > duracionVueloDirecto vuelos origen destino && duracionVueloDirecto vuelos origen destino > 0 = duracionVueloDirecto vuelos origen destino 
+  | escalaMasRapida (listaDeEscalas (listaOrigenes vuelos origen) (listaDestinos vuelos destino)) > duracionVueloDirecto vuelos origen destino && duracionVueloDirecto vuelos origen destino > 0 = duracionVueloDirecto vuelos origen destino
+  | escalaMasRapida (listaDeEscalas (listaOrigenes vuelos origen) (listaDestinos vuelos destino)) == 0 && duracionVueloDirecto vuelos origen destino > 0 = duracionVueloDirecto vuelos origen destino
   | escalaMasRapida (listaDeEscalas (listaOrigenes vuelos origen) (listaDestinos vuelos destino)) > 0 = escalaMasRapida (listaDeEscalas (listaOrigenes vuelos origen) (listaDestinos vuelos destino))
 
 
@@ -64,7 +65,7 @@ escalaMasRapida :: [Duracion] -> Duracion
 escalaMasRapida [] = 0
 escalaMasRapida [duracion] = duracion 
 escalaMasRapida (duracionx:duraciony:duracions) 
-  | duracionx >= duraciony = escalaMasRapida (duracionx:duracions)
+  | duracionx <= duraciony = escalaMasRapida (duracionx:duracions)
   | otherwise = escalaMasRapida (duraciony:duracions) 
 
 duracionVueloDirecto :: AgenciaDeViajes -> Ciudad -> Ciudad -> Duracion
@@ -72,4 +73,5 @@ duracionVueloDirecto :: AgenciaDeViajes -> Ciudad -> Ciudad -> Duracion
 duracionVueloDirecto [] _ _ = 0
 duracionVueloDirecto ((origen,destino,duracion):vuelos) origenInput destinoInput 
   | origen == origenInput && destino == destinoInput = duracion
-  | otherwise = duracionVueloDirecto vuelos origenInput destinoInput
+  | origen /= origenInput || destino /= destinoInput = duracionVueloDirecto vuelos origenInput destinoInput
+  | otherwise = 0
