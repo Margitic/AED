@@ -18,7 +18,9 @@ existeVuelo :: AgenciaDeViajes -> Ciudad -> Ciudad -> Bool
 existeVuelo [] _ _ = False
 existeVuelo ((origen,destino,duracion):vuelos) origenInput destinoInput
   | origen == origenInput && destino == destinoInput = True
-  | otherwise = existeVuelo vuelos origenInput destinoInput
+  | origen /= origenInput || destino /= destinoInput = existeVuelo vuelos origenInput destinoInput
+  | otherwise = False
+
                                                                       
 
 listaOrigenes :: AgenciaDeViajes -> Ciudad -> [Vuelo]
