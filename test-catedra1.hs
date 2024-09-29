@@ -25,7 +25,7 @@ testsEjvuelosValidos = test [
     "vuelos no validos por origen y destino iguales" ~: vuelosValidos [("BsAs","BsAs",5.2)] ~?= False,
     "vuelos no validos por duracion cero" ~: vuelosValidos [("COR","SAN",0)] ~?= False,
     "vuelos no validos por vuelos iguales" ~: vuelosValidos [("BsAs","ROS",5.2),("COR","SAN",7.0),("COR","SAN",8.3)] ~?= False,
-    --"2 caso base 2" ~: vuelosValidos [] ~?= False,
+    "2 caso base 2" ~: vuelosValidos [] ~?= True,
     "3 con vuelo en blanco 3" ~: vuelosValidos [("BsAs","ROS",5.2),(" "," ",7.0),("SAN","COR",8.3)] ~?= False
     ]
 
