@@ -3,7 +3,11 @@ import Data.List
 import Solucion
 -- No está permitido agregar nuevos imports.
 
-
+{--Dos funciones Auxiliares fueron agregadas
+listaDuraciones que dada una agencia de viajes nos devuelve la lista de la duracion
+de todos sus vuelos
+y expectAgenciaProximity para poder comparar dos listas de agencia de viajes
+despreciando un margen de error de los float --}
 runTestPropios = runTestTT allTests
 
 allTests = test [
